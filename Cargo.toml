@@ -1,0 +1,30 @@
+[package]
+name = "stylus-flash-loan-aggregator"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Gas-optimized flash loan aggregator for Arbitrum Stylus — multi-hop DEX arbitrage with MEV-resilience"
+
+[dependencies]
+stylus-sdk = "0.6.0"
+alloy-primitives = { version = "0.7", default-features = false }
+alloy-sol-types = { version = "0.7", default-features = false }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
+alloy-primitives = "0.7"
+alloy-sol-types = "0.7"
+
+[features]
+default = ["export-abi"]
+export-abi = ["stylus-sdk/export-abi"]
+
+[lib]
+crate-type = ["lib", "cdylib"]
+
+[profile.release]
+opt-level = "s"
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"
